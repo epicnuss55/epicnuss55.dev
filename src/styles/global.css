@@ -30,6 +30,26 @@ a {
     text-decoration: none;
 }
 
+.active {
+    background-color: #fff;
+    animation: navChildActive 1s infinite;
+}
+    
+
+   
+@keyframes navChildActive {
+    0% {
+        color: #00ffff;
+    }
+    50% {
+        color: #ff00ff;
+    }
+    100% {
+        color: #00ffff;
+    }
+}
+
+
 
 @keyframes textColourChange {
     0% {

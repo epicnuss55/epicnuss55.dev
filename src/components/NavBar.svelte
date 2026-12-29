@@ -5,8 +5,9 @@
 
     function updateActiveStatus() {
         anchorElements.forEach(anchor => {
-            if (anchor) {
-                anchor.classList.toggle("active", document.location.pathname.split(import.meta.env.BASE_URL + "/")[1] === anchor.pathname.split(import.meta.env.BASE_URL + "/")[1])
+            let navChildDiv = anchor?.firstElementChild;
+            if (anchor && navChildDiv) {
+                navChildDiv.classList.toggle("active", document.location.pathname.split("/")[1] === anchor.pathname.split("/")[1])
             }
         });
     }
@@ -19,12 +20,8 @@
         }
     })
 </script>
-<!-- svelte-ignore css_unused_selector -->
 <style>
-    a.active .navBarChild {
-        background-color: #fff;
-        animation: textColourChange 2s infinite;
-    }
+
     .navBar {
         position: absolute;
         top: 0;
@@ -40,7 +37,6 @@
     .navBarChild {
         padding: 10px;
         color: #ff00ff;
-        animation: colourChange 2s infinite;
         border-left: 1px solid;
         border-right: 1px solid;
         font-size: 20px;
